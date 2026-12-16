@@ -5,80 +5,288 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <title>Matteo Bortoletto</title>
   <style>
-    /* Herbarium: title, section headings and leaf bullets */
     :root {
-      --ink: #1d261d;
-      --moss: #365536;
-      --geranium: #b13c27;
-      --mustard: #a87a0e;
-      --amber: #8b5a1a;
-      --bark: #5b3f2c;
-      --font-display: Fraunces, "Iowan Old Style", Georgia, serif;
+      --ink: #fff0c2;
+      --text: #ecd6a7;
+      --muted: #cdb78c;
+      --phosphor: #ffce61;
+      --gold: #ffe277;
+      --amber: #ff9550;
+      --coral: #f5532d;
+      --rule: #695036;
+      --glass: #100e0b;
+      --mono: "Geist Mono", monospace;
+      --display: "Chakra Petch", "Arial Narrow", sans-serif;
     }
     body {
-      max-width: 650px;
-      margin: 40px auto;
-      padding: 0 10px;
-      font-family: Geist, Verdana, Arial, Helvetica, sans-serif;
-      font-size: 11pt;
-      line-height: 1.4;
-      background: #E5EBD5;
-      color: var(--ink)
+      margin: 0;
+      background: #100e0a;
+      color: var(--text);
+      font: .875rem/1.8 var(--mono);
     }
-    a {
-      color: var(--ink);
+    .room {
+      position: fixed;
+      inset: 0;
+      overflow: clip;
+      display: grid;
+      place-items: center;
+      background: #070808;
     }
-    .hb-title {
-      font-family: var(--font-display);
-      font-size: 40px;
-      line-height: 44px;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      font-variation-settings: "SOFT" 100, "opsz" 72;
-      color: var(--ink);
-    }
-    .c-moss { color: var(--moss); }
-    .c-geranium { color: var(--geranium); }
-    .c-mustard { color: var(--mustard); }
-    .c-amber { color: var(--amber); }
-    .c-bark { color: var(--bark); }
-    .hb-section {
-      margin: 40px 0 16px;
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 24px;
-      line-height: 30px;
-      font-variation-settings: "SOFT" 100, "opsz" 36;
-      color: var(--ink);
-    }
-    ul {
-      list-style: none;
-      padding-left: 0;
-    }
-    li {
-      position: relative;
-      padding-left: 24px;
-      margin-bottom: 8px;
-    }
-    li::before {
+    /* Extend the light at the edges when the portrait photo cannot fill the window. */
+    .room::before {
       content: "";
       position: absolute;
-      left: 4px;
-      top: 6px;
-      width: 8px;
-      height: 8px;
-      background: var(--moss);
-      border-radius: 100% 0;
+      inset: -10%;
+      background: url(assets/office.webp) center / cover;
+      filter: blur(40px) brightness(.46);
+    }
+    /* Coordinates of the curved glass in the 1122 × 1402 photograph. */
+    .monitor {
+      position: relative;
+      width: min(91vw, max(111svh, 620px), 1280px);
+      height: 85svh;
+      isolation: isolate;
+    }
+    .monitor::before {
+      content: "";
+      position: absolute;
+      width: calc(1122 / 314 * 100%);
+      height: calc(1402 / 244 * 100%);
+      left: calc(-464 / 314 * 100%);
+      top: calc(-600 / 244 * 100%);
+      background: url(assets/office.webp) center / 100% 100% no-repeat;
+      mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent),
+                  linear-gradient(transparent, black 6% 94%, transparent);
+      mask-composite: intersect;
+      z-index: -1;
+    }
+    .screen, .monitor::after {
+      position: absolute;
+      inset: 0;
+      border-radius: 50% / 11%;
+      clip-path: inset(0 round 9% 12% 10% 8% / 24% 28% 22% 25%);
+    }
+    .screen {
+      overflow: hidden;
+      background: radial-gradient(ellipse at 48% 40%,#302518, #1e1911 72%, var(--glass));
+      text-shadow: 0 0 6px #ffac362b;
+      overflow-wrap: anywhere;
+    }
+    .content {
+      position: absolute;
+      inset: 7% 6%;
+      overflow: auto;
+      scrollbar-width: none;
+      padding: 1% 3%;
+    }
+    .scroll-camera .content { overflow: hidden; }
+    main { max-width: 76ch; margin: auto; }
+    .monitor::after {
+      content: "";
+      pointer-events: none;
+      background: repeating-linear-gradient(transparent 0 2px,#0001 2px 3px),
+        radial-gradient(ellipse at 89% 10%,#ffb1614a,transparent 1.2%,#ffc47309 4%,transparent 20%),
+        linear-gradient(155deg,#fff1c50d,transparent 30%);
+      box-shadow: inset 0 0 35px 7px #000b;
+    }
+    header {
+      max-width: 76ch;
+      margin: 2% auto 5%;
+      display: flex;
+      align-items: center;
+      gap: 4%;
+      container-type: inline-size;
+    }
+    header svg {
+      width: 23%;
+      flex: none;
+      color: var(--amber);
+      filter: drop-shadow(0 0 5px #ff994035);
+    }
+    h1 {
+      margin: 0;
+      font: italic 700 11.6cqw/.87 var(--display);
+      letter-spacing: -.035em;
+      color: var(--ink);
+      text-shadow: 0 0 .15em #fff7cf38;
+    }
+    h1 span { display: block; }
+    h1 span:first-child {
+      display: flex;
+      align-items: center;
+      gap: .24em;
+    }
+    h1 span:first-child::after {
+      content: "";
+      flex: 1;
+      height: .3em;
+      transform: skew(-14deg);
+      background: linear-gradient(var(--gold) 22%, transparent 22% 39%,
+        var(--amber) 39% 61%, transparent 61% 78%, var(--coral) 78%);
+    }
+    main > p:first-child {
+      width: max-content;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: .55em solid currentColor;
+      padding-right: .25em;
+      position: relative;
+    }
+    main > p:first-child::before {
+      content: "> ";
+      color: var(--amber);
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: .9em;
+      margin: 3.4em 0 1.25em;
+      font: 500 .875rem/1.35 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+    p { margin: 0 0 1.5em; }
+    main > p:first-child {
+      font: 500 .875rem/1.5 var(--mono);
+      color: var(--phosphor);
+      text-shadow: 0 0 12px #ffce6140;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .screen { animation: power .55s ease-out; }
+
+      header svg path {
+        stroke-dasharray: 1;
+        animation: trace .82s ease-in-out .38s backwards;
+      }
+      header svg path:nth-child(2) { animation-delay: .46s; }
+      header svg path:nth-child(3) { animation-duration: .48s; animation-delay: .54s; }
+      header svg path:nth-child(4) { animation-duration: .24s; animation-delay: .78s; }
+      header svg path:nth-child(n+5) { animation-duration: .18s; animation-delay: .94s; }
+      header svg path:last-child { animation-delay: 1.02s; }
+      @keyframes trace {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+      }
+
+      .monitor::after { animation: flicker 4s steps(1) infinite; }
+      main > p:first-child { animation: type 1s steps(15) .5s backwards, blink 1.1s steps(1) 1.5s infinite; }
+
+      @keyframes power {
+        from { transform: scaleY(.006); filter: brightness(4); }
+        58% { transform: scaleY(1); filter: brightness(1.3); }
+        to { transform: scaleY(1); filter: brightness(1); }
+      }
+      @keyframes type {
+        from { width: 2ch; overflow: hidden; white-space: nowrap; }
+        to { width: 17ch; overflow: hidden; white-space: nowrap; }
+      }
+      @keyframes flicker {
+        0%, 57%, 61%, 94% { opacity: 1; }
+        56%, 60%, 93% { opacity: .84; }
+      }
+      @keyframes blink { 50% { border-color: transparent; } }
+    }
+    main > p:nth-child(2) {
+      color: var(--ink);
+      font: 500 1rem/1.6 var(--mono);
+
+      text-wrap: balance;
+    }
+    ::selection { background: var(--gold); color: var(--glass); }
+    a {
+      color: var(--phosphor);
+      text-decoration-color: #b77f36;
+      text-underline-offset: .2em;
+    }
+    .profiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4em 1em;
+      margin-top: 26px;
+    }
+    .profiles a, li a, .papers a {
+      font: 500 .8125rem/1.7 var(--mono);
+      text-decoration: none;
+    }
+    a:is(:hover, :focus-visible) {
+      background: var(--phosphor);
+      color: var(--glass);
+      text-decoration: none;
+    }
+    ul { padding-left: 1.2em; list-style: square; }
+    li { margin-bottom: 1.1em; padding-left: .35em; }
+    li::marker { color: var(--amber); }
+    .papers p {
+      font-size: .8125rem;
+      color: var(--muted);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .papers p:last-child { border: none; padding: 0; }
+    strong {
+      display: inline-block;
+      font-size: .9375rem;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: .4em;
+    }
+    .papers em { font: .85rem var(--mono); color: var(--amber); }
+    hr { border: none; border-top: 1px solid var(--rule); }
+    hr + p { font-size: .82rem; }
+    @media (max-width: 680px), (max-aspect-ratio: 4/5) {
+      .monitor { width: 95vw; height: 84svh; }
+      .screen, .monitor::after { border-radius: 7% / 4%; }
+      .content { inset: 5% 3%; padding: 4% 5%; }
+      .profiles a { font-size: clamp(12px, 3.2vw, 14px); }
+      header { margin: 6% auto 10%; }
+      .profiles { gap: .35em .6em; }
+    }
+    @media (max-height: 540px) {
+      .monitor { height: 92svh; }
+      .content { inset: 6% 5%; }
+      header { max-width: min(100%, 105svh); margin: 0 auto 1rem; }
+      h2 { margin-top: 2em; }
+    }
+    @media (max-width: 340px) {
+      main > p:first-child { font-size: min(.875rem, 6vw); }
+      h2 { font-size: .8rem; letter-spacing: .04em; }
+    }
+    @media print {
+      .room, .monitor, .screen, .content { display: block; position: static; height: auto; width: auto; overflow: visible; }
+      body { height: auto !important; }
+      .monitor { transform: none !important; }
+       .room::before, .monitor::before, .monitor::after { display: none; }
+      .screen, .screen * { background: white; color: black; text-shadow: none; }
     }
   </style>
 </head>
 <body>
+  <div class="room">
+    <div class="monitor">
 
-  <h1 class="hb-title" aria-label="Matteo Bortoletto">Matteo Bortoletto</h1>
-
+      <div class="screen">
+        <div class="content" tabindex="0" role="region" aria-labelledby="name">
+  <header>
+    <svg aria-hidden="true" viewBox="0 0 160 96" fill="none" stroke-width="6">
+      <g transform="translate(18 6) skewX(-10)">
+        <path pathLength="1" stroke="var(--gold)" d="M3 84V31A28 28 0 0 1 50 10.44A28 28 0 0 1 69 3H114A21 21 0 0 1 127.65 40A23 23 0 0 1 114 81H80V31A11 11 0 0 0 58 31V84"/>
+        <path pathLength="1" stroke="var(--amber)" d="M12 84V31A19 19 0 0 1 50 31A19 19 0 0 1 69 12H114A12 12 0 0 1 114 36H99V45H114A13.5 13.5 0 0 1 114 72H89V31A19 19 0 0 0 70 12"/>
+        <path pathLength="1" stroke="var(--coral)" d="M21 84V31A10 10 0 0 1 41 31V84"/>
+        <path pathLength="1" stroke="var(--coral)" d="M49.5 31V84"/>
+        <path pathLength="1" stroke="var(--coral)" d="M95 24H114"/>
+        <path pathLength="1" stroke="var(--coral)" d="M96 58H114"/>
+      </g>
+    </svg>
+    <h1 id="name"><span>Matteo</span> <span>Bortoletto</span></h1>
+  </header>
+  <main>
   <p>Hi, I'm Matteo!</p>
 
   <p>I'm a Research Engineer at <a href="https://www.kapa.ai/" target="_blank">Kapa</a> (YC S23).</p>
@@ -89,13 +297,13 @@
 
   <p>I hold a BSc and a MSc in Physics from the <a href="https://en.wikipedia.org/wiki/University_of_Padua" target="_blank">University of Padua</a>.</p>
 
-  <p>
+  <p class="profiles">
     <a href="https://www.linkedin.com/in/matteo-bortoletto/" target="_blank">[LinkedIn]</a>
     <a href="https://scholar.google.com/citations?user=xw2twZ4AAAAJ&amp;hl=en" target="_blank">[Google Scholar]</a>
     <a href="https://github.com/MattBortoletto" target="_blank">[GitHub]</a>
   </p>
 
-  <h2 class="hb-section">Interests</h2>
+  <h2>Interests</h2>
 
   <p>I am currently working on agentic retrieval, always-on agents, and post-training.</p>
 
@@ -108,7 +316,8 @@
     <li>Using theory of mind for action selection and intervention <a href="https://arxiv.org/pdf/2509.05091" target="_blank">[ACL'26]</a></li>
   </ul>
 
-  <h2 class="hb-section">Selected publications</h2>
+  <section class="papers">
+  <h2>Selected publications</h2>
 
   <p>
     <strong>The Yokai Learning Environment: Tracking Beliefs Over Space and Time</strong><br>
@@ -180,7 +389,8 @@
     <a href="https://escholarship.org/content/qt5968p71m/qt5968p71m.pdf" target="_blank">[Proceedings]</a>
   </p>
 
-  <h2 class="hb-section">Contact</h2>
+  </section>
+  <h2 id="contact">Contact</h2>
 
   <p>
     University: matteo [dot] bortoletto [at] uni-stuttgart [dot] de<br>
@@ -191,5 +401,62 @@
   <hr>
   <p>This website is inspired by <a href="https://motherfuckingwebsite.com/" target="_blank">this</a> and <a href="http://bettermotherfuckingwebsite.com/" target="_blank">this</a>.</p>
 
+  </main>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const monitor = document.querySelector('.monitor');
+    const content = document.querySelector('.content');
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let travel, startX, startY, offset;
+    document.body.classList.add('scroll-camera');
+
+    function draw() {
+      const t = travel ? Math.min(1, Math.max(0, scrollY / travel)) : 1;
+      const ease = t * t * (3 - 2 * t);
+      const x = startX ** (1 - ease);
+      const y = startY ** (1 - ease);
+      monitor.style.transform = `translateX(${offset * (1 - ease)}px) scale(${x}, ${y})`;
+      content.style.transformOrigin = 'top center';
+      content.style.transform = `scaleY(${x / y})`;
+      content.scrollTop = Math.max(0, scrollY - travel);
+    }
+
+    function measure() {
+      const width = document.documentElement.clientWidth;
+      const height = innerHeight;
+      // Fit the desk first, keeping the photographed CRT at its native aspect ratio.
+      const scale = Math.min(width / 510, height / 650,
+        Math.max(width / 1122, height / 1320, Math.min(width / 650, height / 1000)));
+      startX = Math.min(1, 314 * scale / monitor.offsetWidth);
+      startY = Math.min(1, 244 * scale / monitor.offsetHeight);
+      offset = Math.min(60 * scale, Math.max(0, (width - 455 * scale) / 2));
+      travel = reduced.matches ? 0 : Math.min(380, Math.round(height * .4));
+      document.body.style.height = height + travel + content.scrollHeight - content.clientHeight + 'px';
+      draw();
+    }
+
+    addEventListener('scroll', draw, { passive: true });
+    addEventListener('resize', measure);
+    reduced.addEventListener('change', measure);
+    new ResizeObserver(measure).observe(document.querySelector('main'));
+    document.fonts.ready.then(measure);
+    new ResizeObserver(measure).observe(content);
+    measure();
+
+    content.addEventListener('focusin', event => {
+      const target = event.target;
+      if (!target.matches(':focus-visible')) return;
+      const top = target.offsetTop;
+      let position = content.scrollTop;
+      if (top < position || top + target.offsetHeight > position + content.clientHeight) {
+        position = Math.max(0, top - content.clientHeight / 3);
+      }
+      window.scrollTo(0, travel + position);
+    });
+  </script>
 </body>
 </html>
