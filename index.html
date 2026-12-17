@@ -46,8 +46,9 @@
       position: absolute;
       inset: -96px;
       pointer-events: none;
-      opacity: .23;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.33 .71' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0H192V192H0Z'/%3E%3C/svg%3E");
+      opacity: var(--tape-opacity, .23);
+      background: repeating-linear-gradient(transparent 0 3px, #210f3230 3px 4px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.33 .71' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0H192V192H0Z'/%3E%3C/svg%3E");
     }
     @media (prefers-reduced-motion: no-preference) {
       .room::after { animation: tape .43s steps(1) infinite; }
@@ -99,7 +100,7 @@
       background-position: center 99.1%;
     }
     .studio-photo {
-      filter: blur(1.7px) contrast(.94) saturate(1.1);
+      filter: blur(3px) contrast(.91) saturate(1.14);
       mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent),
                   linear-gradient(transparent, black 2% 97%, transparent 99.2%);
       mask-composite: intersect;
@@ -468,6 +469,7 @@
       const wide = 1 - ease;
       monitor.style.transform = `translate(${-34 * scale * wide}px, ${-169 * scale * wide}px) scale(${x}, ${y})`;
       monitor.style.setProperty('--wash', wide * .84);
+      monitor.parentElement.style.setProperty('--tape-opacity', .23 + wide * .21);
       heading.style.transform = `translate(${titleLeft * wide}px, ${titleShift * wide}px) scale(${1 + .26 * wide})`;
       heading.style.transformOrigin = 'left center';
       hint.hidden = t >= .4;
