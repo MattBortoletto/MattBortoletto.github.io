@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Matteo Bortoletto</title>
   <style>
     :root {
@@ -13,7 +13,6 @@
       --gold: #ffeb78;
       --amber: #ffaf55;
       --coral: #ff7149;
-      --rule: #767980;
       --glass: #09135c;
       --body: "Geist", Arial, sans-serif;
       --display: "Chakra Petch", "Arial Narrow", sans-serif;
@@ -190,13 +189,9 @@
     }
     h1 span { display: block; }
     h2 {
-      display: flex;
-      align-items: center;
-      gap: .65em;
       margin: 2.5rem 0 .875rem;
-      font: 400 clamp(1.25rem, 2.5vw, 1.375rem)/1.3 var(--body);
+      font: 700 clamp(1.25rem, 2.5vw, 1.375rem)/1.3 var(--body);
     }
-    h2::after { content: ""; flex: 1; opacity: .55; border-top: 1px solid var(--rule); }
     p { margin: 0 0 1.5em; }
     @media (prefers-reduced-motion: no-preference) {
       .screen { animation: power .55s ease-out; }
@@ -228,8 +223,6 @@
       }
     }
     main > p:first-child {
-      font: 500 1rem/1.6 var(--body);
-
       text-wrap: balance;
     }
     ::selection { background: var(--gold); color: var(--glass); }
