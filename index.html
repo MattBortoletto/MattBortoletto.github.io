@@ -9,11 +9,11 @@
   <title>Matteo Bortoletto</title>
   <style>
     :root {
-      --text: #faf5ea;
+      --text: #212639;
       --gold: #ffeb78;
       --amber: #ffaf55;
       --coral: #ff7149;
-      --rule: #8295d4;
+      --rule: #767980;
       --glass: #09135c;
       --body: "Geist", Arial, sans-serif;
       --display: "Chakra Petch", "Arial Narrow", sans-serif;
@@ -114,21 +114,28 @@
     .screen, .monitor::after {
       position: absolute;
       inset: 0;
-      /* Feather the live display into the original photographed glass. */
-      mask-image: radial-gradient(ellipse 52% 103% at center, black 86%, transparent 98%),
-                  radial-gradient(ellipse 112% 52% at center, black 86%, transparent 98%);
+      /* Follow the asymmetric curve of the tube, feathering only the outer lip. */
+      mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20492%20380%27%20preserveAspectRatio%3D%27none%27%3E%0A%20%20%3Cfilter%20id%3D%27edge%27%3E%3CfeGaussianBlur%20stdDeviation%3D%273.3%27/%3E%3C/filter%3E%0A%20%20%3Cpath%20fill%3D%27white%27%20filter%3D%27url%28%23edge%29%27%20d%3D%27M25%2014%20Q238%20-8%20461%2011%20Q482%2013%20484%2040%20Q498%20185%20483%20336%20Q481%20361%20462%20364%20Q244%20391%2027%20366%20Q9%20364%207%20342%20Q-6%20202%207%2044%20Q9%2018%2025%2014Z%27/%3E%0A%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+    .studio-photo::after {
+      content: "";
+      position: absolute;
+      inset: 11% 37% 47% 33%;
+      mask-image: radial-gradient(ellipse 52% 108%, black 92%, transparent), radial-gradient(ellipse 115% 52%,black 92%,transparent);
       mask-composite: intersect;
+      border-radius: 15%;
+      backdrop-filter: saturate(.08);
     }
     .screen {
       container-type: inline-size;
       overflow: hidden;
-      background: radial-gradient(ellipse at 48% 42%, #3559bbaa, #192e8866 75%, transparent);
+      background: radial-gradient(ellipse at 48% 42%, #fffdf0, #f1efe3 72%, #d2d3cb);
     }
     .screen::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 48% 42%, #4865ff, #354af8 65%, #2323b8);
+      background: radial-gradient(ellipse at 48% 42%, #4054f5, #3042dd 65%, #15178b);
       opacity: var(--wash, 0);
     }
     .entry-hint {
@@ -141,7 +148,7 @@
       pointer-events: none;
     }
     .content {
-      text-shadow: -.6px 0 1px #74fcff55, .8px 0 1.4px #ff71bc66, 0 0 5px #b1d1ff4d;
+      text-shadow: -.4px 0 1px #498ab52b, .4px 0 1px #b132502b;
       overflow-wrap: anywhere;
       position: absolute;
       inset: 7% 6%;
@@ -156,7 +163,8 @@
       pointer-events: none;
       background: repeating-linear-gradient(transparent 0 2px, #0d0b3610 2px 3px),
         radial-gradient(ellipse 86% 47% at 32% -17%, #fff8df28, transparent 95%),
-        radial-gradient(ellipse at 50% 50%, transparent 55%, #08042d38 97%);
+        radial-gradient(ellipse at 50% 50%, transparent 57%, #23192730 99%);
+      box-shadow: inset 0 0 3vmin 1vmin #1d152353;
     }
     header {
       max-width: 46rem;
@@ -181,17 +189,6 @@
       text-shadow: .055em .055em .02em #110d32, -.035em 0 .045em #72fadc99, .085em 0 .05em #fa568a99;
     }
     h1 span { display: block; }
-    main > p:first-child {
-      width: max-content;
-      white-space: nowrap;
-      overflow: hidden;
-      border-right: .55em solid currentColor;
-      padding-right: .25em;
-      position: relative;
-    }
-    main > p:first-child::before {
-      content: "> ";
-    }
     h2 {
       display: flex;
       align-items: center;
@@ -201,11 +198,6 @@
     }
     h2::after { content: ""; flex: 1; opacity: .55; border-top: 1px solid var(--rule); }
     p { margin: 0 0 1.5em; }
-    main > p:first-child {
-      font: 500 .875rem/1.5 var(--body);
-      color: var(--gold);
-      text-shadow: 0 0 12px #fff18a40;
-    }
     @media (prefers-reduced-motion: no-preference) {
       .screen { animation: power .55s ease-out; }
 
@@ -224,24 +216,18 @@
       }
 
       .monitor::after { animation: flicker 4s steps(1) infinite; }
-      main > p:first-child { animation: type 1s steps(15) .5s backwards, blink 1.1s steps(1) 1.5s infinite; }
 
       @keyframes power {
         from { transform: scaleY(.006); filter: brightness(4); }
         58% { transform: scaleY(1); filter: brightness(1.3); }
         to { transform: scaleY(1); filter: brightness(1); }
       }
-      @keyframes type {
-        from { width: 2ch; overflow: hidden; white-space: nowrap; }
-        to { width: 7.6em; overflow: hidden; white-space: nowrap; }
-      }
       @keyframes flicker {
         0%, 57%, 61%, 94% { opacity: 1; }
         56%, 60%, 93% { opacity: .84; }
       }
-      @keyframes blink { 50% { border-color: transparent; } }
     }
-    main > p:nth-child(2) {
+    main > p:first-child {
       font: 500 1rem/1.6 var(--body);
 
       text-wrap: balance;
@@ -251,7 +237,7 @@
       font-size: 16px;
       color: inherit;
       text-decoration: underline 1px;
-      text-decoration-color: #faf5ea80;
+      text-decoration-color: #29304475;
       text-underline-offset: .2em;
     }
     .profiles {
@@ -267,7 +253,7 @@
     a:is(:hover, :focus-visible) {
       text-decoration-color: currentColor;
       background: var(--text);
-      color: var(--glass);
+      color: #fffdf0;
     }
     ul { padding-left: 1.2em; list-style: square; }
     li { margin-bottom: 1.1em; padding-left: .35em; }
@@ -295,9 +281,6 @@
       .content { inset: 6% 5%; }
       header { max-width: min(100%, 105svh); margin: 0 auto 1rem; }
       h2 { margin-top: 1.75rem; }
-    }
-    @media (max-width: 340px) {
-      main > p:first-child { font-size: min(.875rem, 6vw); }
     }
     @media print {
       .entry-hint, .room::after { display: none; }
@@ -335,8 +318,6 @@
     <h1 id="name"><span>Matteo</span> <span>Bortoletto</span></h1>
   </header>
   <main>
-  <p>Hi, I'm Matteo!</p>
-
   <p>I'm a Research Engineer at <a href="https://www.kapa.ai/" target="_blank">Kapa</a> (YC S23).</p>
 
   <p>Before that, I completed my PhD in the <a href="https://www.collaborative-ai.org" target="_blank">Collaborative AI</a> group at the <a href="https://en.wikipedia.org/wiki/University_of_Stuttgart" target="_blank">University of Stuttgart</a>, advised by Prof. <a href="https://www.collaborative-ai.org/people/bulling/" target="_blank">Andreas Bulling</a>, with a focus on <a href="https://en.wikipedia.org/wiki/Theory_of_mind" target="_blank">theory of mind</a> in AI.</p>
@@ -468,7 +449,7 @@
       const y = startY ** (1 - ease);
       const wide = 1 - ease;
       monitor.style.transform = `translate(${-34 * scale * wide}px, ${-169 * scale * wide}px) scale(${x}, ${y})`;
-      monitor.style.setProperty('--wash', wide * .84);
+      monitor.style.setProperty('--wash', wide);
       monitor.parentElement.style.setProperty('--tape-opacity', .23 + wide * .21);
       heading.style.transform = `translate(${titleLeft * wide}px, ${titleShift * wide}px) scale(${1 + .26 * wide})`;
       heading.style.transformOrigin = 'left center';
