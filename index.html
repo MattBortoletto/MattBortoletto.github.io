@@ -10,6 +10,8 @@
   <style>
     /* Herbarium: title, section headings and leaf bullets */
     :root {
+      color-scheme: light dark;
+      --paper: #E5EBD5;
       --ink: #1d261d;
       --moss: #365536;
       --geranium: #b13c27;
@@ -18,6 +20,17 @@
       --bark: #5b3f2c;
       --font-display: Fraunces, "Iowan Old Style", Georgia, serif;
     }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #172019;
+        --ink: #e5ebd5;
+        --moss: #a6ce98;
+        --geranium: #ff907a;
+        --mustard: #eac45c;
+        --amber: #ecb875;
+        --bark: #d3ac91;
+      }
+    }
     body {
       max-width: 650px;
       margin: 40px auto;
@@ -25,7 +38,7 @@
       font-family: Geist, Verdana, Arial, Helvetica, sans-serif;
       font-size: 11pt;
       line-height: 1.4;
-      background: #E5EBD5;
+      background: var(--paper);
       color: var(--ink)
     }
     a {
