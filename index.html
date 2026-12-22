@@ -88,6 +88,127 @@
       background: var(--moss);
       border-radius: 100% 0;
     }
+    /* Figures: ink line, stippled shading and grain, all from SVG noise filters */
+    .fig {
+      margin: 28px 0 32px;
+    }
+    .fig svg {
+      display: block;
+      width: 236px;
+      height: auto;
+      overflow: visible;
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .fig svg * { vector-effect: non-scaling-stroke; }
+    .fig .agent { fill: var(--moss); stroke: none; }
+    .fig .seen { fill: var(--geranium); stroke: none; }
+    .fig .paper { fill: var(--paper); stroke: none; }
+    .fig .gap { stroke: var(--paper); stroke-width: 9; stroke-linecap: butt; }
+    .fig .mind { stroke: var(--moss); stroke-width: 2.2; }
+
+    .fig .drawn { filter: url(#ink-a); animation: boil 0.9s step-end infinite; }
+    .fig .shade { filter: url(#stipple); stroke: none; }
+    .fig .shade-ink { fill: url(#fade-ink); }
+    .fig .shade-moss { fill: url(#fade-moss); }
+    /* The line is redrawn three times over, like hand-made animation */
+    @keyframes boil {
+      33% { filter: url(#ink-b); }
+      66% { filter: url(#ink-c); }
+    }
+
+    /* Agents: a signal runs the loop forever, gathers on one side, returns to the agent */
+    .fig .comet {
+      vector-effect: none;
+      stroke: var(--geranium);
+      stroke-width: 4;
+      stroke-dasharray: 5 95;
+      stroke-dashoffset: 5;
+      animation: run 8s linear infinite;
+    }
+    .fig .comet.tail {
+      stroke-opacity: 0.3;
+      stroke-dasharray: 18 82;
+      stroke-dashoffset: 18;
+      animation-name: run-tail;
+    }
+    @keyframes run { to { stroke-dashoffset: -95; } }
+    @keyframes run-tail { to { stroke-dashoffset: -82; } }
+    .fig .found {
+      fill: var(--geranium);
+      fill-opacity: 0;
+      animation: found 8s linear infinite;
+    }
+    @keyframes found {
+      0%, 55%, 100% { fill-opacity: 0; }
+      3%, 44% { fill-opacity: 1; }
+    }
+    /* Characters: they watch and blink */
+    .fig .eye { fill: #f4f7ea; stroke: #1d261d; stroke-width: 1.2; }
+    .fig .pupil { fill: #1d261d; stroke: none; }
+    .fig .mini .pupil { fill: var(--ink); }
+    .fig .eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 4.6s linear infinite;
+    }
+    .fig .second > .eyes { animation-delay: -1.7s; }
+    .fig .agent-body .eyes { animation-delay: -3s; }
+    .fig .gaze { animation: follow 8s linear infinite; }
+    .fig .gaze.watch, .fig .gaze.still { animation: watch 8s ease-in-out infinite; }
+    .fig .gaze.peek { animation: peek 8s ease-in-out infinite; }
+    @keyframes blink {
+      0%, 94%, 100% { transform: none; }
+      97% { transform: scaleY(.08); }
+    }
+    @keyframes follow {
+      0%, 100% { transform: translate(0, -2px); }
+      10% { transform: translate(-2px, 0); }
+      20% { transform: translate(0, 2px); }
+      32% { transform: translate(1.9px, .8px); }
+      50% { transform: translate(2px, -.6px); }
+      70% { transform: translate(2px, .8px); }
+      90% { transform: translate(1.6px, -1.3px); }
+    }
+    @keyframes watch {
+      0%, 60%, 100% { transform: translate(2.8px, .6px); }
+      68%, 92% { transform: translate(0, 2.8px); }
+    }
+    @keyframes peek {
+      0%, 40%, 100% { transform: translate(-2.6px, .6px); }
+      48%, 88% { transform: translate(2.6px, .2px); }
+    }
+
+    /* Theory of mind: one object turning, seen as a circle or a rectangle */
+    .fig .near { animation: swing 4s cubic-bezier(.37,0,.63,1) infinite alternate; }
+    .fig .far { animation: swing 4s cubic-bezier(.37,0,.63,1) infinite alternate-reverse; }
+    .fig .face { animation: face 4s infinite; }
+    .fig .side { animation: side 4s infinite; }
+    .fig .other :is(.near, .far, .face, .side) { animation-delay: -2s; }
+    @keyframes swing {
+      from { transform: translateX(-22px); }
+      to { transform: translateX(22px); }
+    }
+    @keyframes face {
+      0%, 100% { transform: scaleX(.02); animation-timing-function: cubic-bezier(.61,1,.88,1); }
+      50% { transform: scaleX(1); animation-timing-function: cubic-bezier(.12,0,.39,0); }
+    }
+    @keyframes side {
+      0%, 100% { transform: scaleX(1); animation-timing-function: cubic-bezier(.12,0,.39,0); }
+      50% { transform: scaleX(0); animation-timing-function: cubic-bezier(.61,1,.88,1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fig * { animation: none !important; }
+      .fig .found { fill-opacity: 1; }
+      .fig .side { transform: scaleX(0); }
+      .fig .other .side { transform: none; }
+      .fig .other .near { transform: translateX(22px); }
+      .fig .other .far { transform: translateX(-22px); }
+      .fig .other .face { transform: scaleX(.02); }
+    }
   </style>
 </head>
 <body>
@@ -112,7 +233,71 @@
 
   <h2 class="hb-section">Interests</h2>
 
-  <p>I am currently working on agentic retrieval, always-on agents, and post-training.</p>
+  <p>I am currently working on always-on agents, agentic retrieval, and post-training.</p>
+
+  <figure class="fig">
+    <svg viewBox="20 8 280 104" role="img"
+         aria-label="A signal runs an endless loop between an agent and a scatter of points, lighting the points up and carrying them back to the agent.">
+      <defs>
+        <filter id="ink-a" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2" result="wobble"/>
+          <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="line"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7"/>
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.35" result="grain"/>
+          <feComposite in="line" in2="grain" operator="in"/>
+        </filter>
+        <filter id="ink-b" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="5" result="wobble"/>
+          <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="line"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7"/>
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.35" result="grain"/>
+          <feComposite in="line" in2="grain" operator="in"/>
+        </filter>
+        <filter id="ink-c" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9" result="wobble"/>
+          <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="line"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7"/>
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.35" result="grain"/>
+          <feComposite in="line" in2="grain" operator="in"/>
+        </filter>
+        <!-- turns a soft gradient into scattered dots -->
+        <filter id="stipple" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3"/>
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -.8" result="noise"/>
+          <feComposite in="SourceAlpha" in2="noise" operator="arithmetic" k2="1" k3="1" k4="-1"/>
+          <feComponentTransfer result="spots"><feFuncA type="linear" slope="9"/></feComponentTransfer>
+          <feComponentTransfer in="SourceGraphic"><feFuncA type="linear" slope="99"/></feComponentTransfer>
+          <feComposite in2="spots" operator="in"/>
+        </filter>
+        <linearGradient id="fade-ink" x1="0" y1="0" x2=".25" y2="1">
+          <stop offset=".45" stop-color="var(--ink)" stop-opacity="0"/>
+          <stop offset="1" stop-color="var(--ink)" stop-opacity=".44"/>
+        </linearGradient>
+        <linearGradient id="fade-moss" x1="0" y1="0" x2=".25" y2="1">
+          <stop offset=".4" stop-color="var(--moss)" stop-opacity="0"/>
+          <stop offset="1" stop-color="var(--moss)" stop-opacity=".52"/>
+        </linearGradient>
+      </defs>
+      <path class="shade shade-ink" d="M70 16a44 44 0 1 0 0 88C130 104 190 16 250 16a44 44 0 1 1 0 88C190 104 130 16 70 16Z"/>
+      <g class="drawn">
+        <path d="M70 16a44 44 0 1 0 0 88C130 104 190 16 250 16a44 44 0 1 1 0 88C190 104 130 16 70 16Z"/>
+        <path class="gap" d="M190 80C170 67 150 53 130 40"/>
+        <path d="M250 104C190 104 130 16 70 16"/>
+        <path class="comet tail" pathLength="100" d="M70 16a44 44 0 1 0 0 88C130 104 190 16 250 16a44 44 0 1 1 0 88C190 104 130 16 70 16Z"/>
+        <path class="comet" pathLength="100" d="M70 16a44 44 0 1 0 0 88C130 104 190 16 250 16a44 44 0 1 1 0 88C190 104 130 16 70 16Z"/>
+        <g class="agent-body">
+          <path d="M63 72v7h-5M77 72v7h5"/>
+          <rect class="agent" x="55" y="43" width="30" height="30"/>
+          <g class="eyes"><circle class="eye" cx="63.5" cy="54" r="4.6"/><circle class="eye" cx="76.5" cy="54" r="4.6"/><g class="gaze"><circle class="pupil" cx="63.5" cy="54" r="2.3"/><circle class="pupil" cx="76.5" cy="54" r="2.3"/></g></g>
+        </g>
+        <circle class="paper" cx="256" cy="37" r="3.6"/><circle class="found" style="animation-delay:4.1s" cx="256" cy="37" r="3.6"/>
+        <circle class="paper" cx="272" cy="58" r="4.4"/><circle class="found" style="animation-delay:4.5s" cx="272" cy="58" r="4.4"/>
+        <circle class="paper" cx="257" cy="82" r="3.4"/><circle class="found" style="animation-delay:4.9s" cx="257" cy="82" r="3.4"/>
+        <circle class="paper" cx="236" cy="72" r="4.2"/><circle class="found" style="animation-delay:5.2s" cx="236" cy="72" r="4.2"/>
+        <circle class="paper" cx="232" cy="47" r="3.2"/><circle class="found" style="animation-delay:5.5s" cx="232" cy="47" r="3.2"/>
+      </g>
+    </svg>
+  </figure>
 
   <p>My PhD focused on how AI can understand others' mental states such as beliefs, goals, preferences, and intentions &mdash; a concept known as <em>theory of mind</em> &mdash; and how this understanding can improve human&ndash;AI interaction. In particular, my work covers:</p>
 
@@ -122,6 +307,47 @@
     <li>Stress-testing theory of mind on large foundation models <a href="http://arxiv.org/pdf/2509.05066" target="_blank">[EMNLP'25]</a></li>
     <li>Using theory of mind for action selection and intervention <a href="https://arxiv.org/pdf/2509.05091" target="_blank">[ACL'26]</a></li>
   </ul>
+
+  <figure class="fig">
+    <svg viewBox="20 2 280 132" role="img"
+         aria-label="Two small characters watch the same turning cylinder from different sides. When one sees a circle, the other sees a rectangle. The square one also pictures the round one and what it sees.">
+      <g><circle class="shade shade-ink" cx="80" cy="65" r="52"/></g>
+      <g class="second"><rect class="shade shade-moss" x="180" y="11" width="108" height="108"/></g>
+      <g class="drawn">
+        <g><g transform="translate(80 65)">
+        <path d="M-14 50v11h-7M14 50v11h7"/>
+        <circle r="52"/>
+          <g class="eyes"><circle class="eye" cx="-11" cy="-29" r="7"/><circle class="eye" cx="11" cy="-29" r="7"/><g class="gaze watch"><circle class="pupil" cx="-11" cy="-29" r="3.4"/><circle class="pupil" cx="11" cy="-29" r="3.4"/></g></g>
+        <g transform="translate(0 9)">
+          <g class="far"><circle class="face paper" r="18"/><circle class="face" r="18"/></g>
+          <g class="side"><rect class="paper" x="-22" y="-18" width="44" height="36"/><path d="M-22 -18H22M-22 18H22"/></g>
+          <g class="near"><g class="face"><circle class="seen" r="18"/><circle r="18"/></g></g>
+        </g>
+        </g></g>
+        <g class="second">
+        <path class="mind" d="M212 119v7h-7M256 119v7h7"/>
+        <rect class="mind" x="180" y="11" width="108" height="108"/>
+          <g class="eyes"><circle class="eye" cx="196" cy="36" r="7"/><circle class="eye" cx="216" cy="36" r="7"/><g class="gaze peek"><circle class="pupil" cx="196" cy="36" r="3.4"/><circle class="pupil" cx="216" cy="36" r="3.4"/></g></g>
+        <g transform="translate(216 88)" class="other">
+          <g class="far"><circle class="face paper" r="18"/><circle class="face" r="18"/></g>
+          <g class="side"><rect class="paper" x="-22" y="-18" width="44" height="36"/><path d="M-22 -18H22M-22 18H22"/></g>
+          <g class="near"><g class="face"><circle class="seen" r="18"/><circle r="18"/></g></g>
+        </g>
+        <g class="mini"><g transform="translate(259 44) scale(.4)">
+        <path d="M-14 50v11h-7M14 50v11h7"/>
+        <circle class="paper" r="52"/>
+        <circle r="52"/>
+          <g class="eyes"><g class="gaze still"><circle class="pupil" cx="-11" cy="-29" r="4.6"/><circle class="pupil" cx="11" cy="-29" r="4.6"/></g></g>
+        <g transform="translate(0 9)">
+          <g class="far"><circle class="face paper" r="18"/><circle class="face" r="18"/></g>
+          <g class="side"><rect class="paper" x="-22" y="-18" width="44" height="36"/><path d="M-22 -18H22M-22 18H22"/></g>
+          <g class="near"><g class="face"><circle class="seen" r="18"/><circle r="18"/></g></g>
+        </g>
+        </g></g>
+        </g>
+      </g>
+    </svg>
+  </figure>
 
   <h2 class="hb-section">Selected publications</h2>
 
@@ -201,10 +427,6 @@
     University: matteo [dot] bortoletto [at] uni-stuttgart [dot] de<br>
     Personal: mabo22 [dot] lab [at] gmail [dot] com
   </p>
-
-  <br>
-  <hr>
-  <p>This website is inspired by <a href="https://motherfuckingwebsite.com/" target="_blank">this</a> and <a href="http://bettermotherfuckingwebsite.com/" target="_blank">this</a>.</p>
 
 </body>
 </html>
